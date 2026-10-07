@@ -1,0 +1,2183 @@
+{
+  "APP-2026-000184": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000921",
+      "customer_type": "individual",
+      "full_name": "Rahul Sharma",
+      "date_of_birth": "1988-04-17",
+      "pan": "ABCDE1234F",
+      "aadhaar": "234567891234",
+      "email": "rahul.sharma@example.com",
+      "phone": "+91-9000000921",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 750000,
+      "currency": "INR",
+      "tenure_months": 48,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-185",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_185.pdf",
+        "storage_url": "C:/Users/GauravKamal/Desktop/Agentic_Project/backend/app/data/sample_dummy_salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Rahul Sharma",
+      "pan": "ABCDE1234F",
+      "monthly_net_salary": 125000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 125000,
+      "monthly_existing_emi": 18000,
+      "estimated_new_loan_emi": 19800,
+      "monthly_total_obligations": 37800,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.3024,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 130000,
+      "average_monthly_debits": 120000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-185",
+      "consent_reference": "CONSENT-DEMO-185",
+      "credit_score": 748,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 35,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.3024,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 748,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [],
+    "risk_features": {
+      "credit_score": 748,
+      "foir": 0.3024,
+      "monthly_net_income": 125000,
+      "existing_monthly_obligations": 18000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 24.0,
+    "risk_level": "low",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 748
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.3024
+      }
+    ],
+    "fraud_signals": [],
+    "fraud_score": 0.05,
+    "fraud_status": "low",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_human_review",
+      "recommended_amount": 750000,
+      "recommended_tenure_months": 48,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-185",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000185"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000186": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000922",
+      "customer_type": "individual",
+      "full_name": "Priya Mehta",
+      "date_of_birth": "1992-08-21",
+      "pan": "FGHIJ5678K",
+      "aadhaar": "345678912345",
+      "email": "priya.mehta@example.com",
+      "phone": "+91-9000000922",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 500000,
+      "currency": "INR",
+      "tenure_months": 36,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-186",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_186.pdf",
+        "storage_url": "C:/POC/data/186/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Priya Mehta",
+      "pan": "FGHIJ5678K",
+      "monthly_net_salary": 105000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 105000,
+      "monthly_existing_emi": 12000,
+      "estimated_new_loan_emi": 16200,
+      "monthly_total_obligations": 28200,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.2686,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 110000,
+      "average_monthly_debits": 100000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-186",
+      "consent_reference": "CONSENT-DEMO-186",
+      "credit_score": 781,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 36,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.2686,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 781,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [],
+    "risk_features": {
+      "credit_score": 781,
+      "foir": 0.2686,
+      "monthly_net_income": 105000,
+      "existing_monthly_obligations": 12000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 24.0,
+    "risk_level": "low",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 781
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.2686
+      }
+    ],
+    "fraud_signals": [],
+    "fraud_score": 0.05,
+    "fraud_status": "low",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_human_review",
+      "recommended_amount": 500000,
+      "recommended_tenure_months": 36,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-186",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000186"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000187": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000923",
+      "customer_type": "individual",
+      "full_name": "Amit Patel",
+      "date_of_birth": "1985-11-03",
+      "pan": "KLMNO9876P",
+      "aadhaar": "456789123456",
+      "email": "amit.patel@example.com",
+      "phone": "+91-9000000923",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 650000,
+      "currency": "INR",
+      "tenure_months": 48,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-187",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_187.pdf",
+        "storage_url": "C:/POC/data/187/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Amit Patel",
+      "pan": "KLMNO9876P",
+      "monthly_net_salary": 92000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 92000,
+      "monthly_existing_emi": 15000,
+      "estimated_new_loan_emi": 18500,
+      "monthly_total_obligations": 33500,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.3641,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 97000,
+      "average_monthly_debits": 87000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-187",
+      "consent_reference": "CONSENT-DEMO-187",
+      "credit_score": 742,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 37,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.3641,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 742,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [],
+    "risk_features": {
+      "credit_score": 742,
+      "foir": 0.3641,
+      "monthly_net_income": 92000,
+      "existing_monthly_obligations": 15000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 58.0,
+    "risk_level": "medium",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 742
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.3641
+      }
+    ],
+    "fraud_signals": [
+      "IDENTITY_MISMATCH",
+      "UNUSUAL_TRANSACTION"
+    ],
+    "fraud_score": 0.67,
+    "fraud_status": "high",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_human_review",
+      "recommended_amount": 650000,
+      "recommended_tenure_months": 48,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-187",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000187"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000188": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000924",
+      "customer_type": "individual",
+      "full_name": "Neha Verma",
+      "date_of_birth": "1990-02-14",
+      "pan": "PQRST1234U",
+      "aadhaar": "567891234567",
+      "email": "neha.verma@example.com",
+      "phone": "+91-9000000924",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 400000,
+      "currency": "INR",
+      "tenure_months": 36,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-188",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_188.pdf",
+        "storage_url": "C:/POC/data/188/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Neha Verma",
+      "pan": "PQRST1234U",
+      "monthly_net_salary": 78000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 78000,
+      "monthly_existing_emi": 9000,
+      "estimated_new_loan_emi": 12800,
+      "monthly_total_obligations": 21800,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.2795,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 83000,
+      "average_monthly_debits": 73000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-188",
+      "consent_reference": "CONSENT-DEMO-188",
+      "credit_score": 695,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "below_policy",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 38,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.2795,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "failed",
+        "actual_value": 695,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [
+      "PL_MIN_CREDIT_SCORE"
+    ],
+    "risk_features": {
+      "credit_score": 695,
+      "foir": 0.2795,
+      "monthly_net_income": 78000,
+      "existing_monthly_obligations": 9000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 24.0,
+    "risk_level": "low",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "negative",
+        "observed_value": 695
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.2795
+      }
+    ],
+    "fraud_signals": [],
+    "fraud_score": 0.05,
+    "fraud_status": "low",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_manual_review",
+      "recommended_amount": 400000,
+      "recommended_tenure_months": 36,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-188",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000188"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000189": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000925",
+      "customer_type": "individual",
+      "full_name": "Arjun Singh",
+      "date_of_birth": "1987-06-29",
+      "pan": "VWXYZ5678A",
+      "aadhaar": "678912345678",
+      "email": "arjun.singh@example.com",
+      "phone": "+91-9000000925",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 900000,
+      "currency": "INR",
+      "tenure_months": 60,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-189",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_189.pdf",
+        "storage_url": "C:/POC/data/189/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Arjun Singh",
+      "pan": "VWXYZ5678A",
+      "monthly_net_salary": 145000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 145000,
+      "monthly_existing_emi": 30000,
+      "estimated_new_loan_emi": 20500,
+      "monthly_total_obligations": 50500,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.3483,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 150000,
+      "average_monthly_debits": 140000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-189",
+      "consent_reference": "CONSENT-DEMO-189",
+      "credit_score": 765,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 39,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.3483,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 765,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [],
+    "risk_features": {
+      "credit_score": 765,
+      "foir": 0.3483,
+      "monthly_net_income": 145000,
+      "existing_monthly_obligations": 30000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 24.0,
+    "risk_level": "low",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 765
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.3483
+      }
+    ],
+    "fraud_signals": [],
+    "fraud_score": 0.05,
+    "fraud_status": "low",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_human_review",
+      "recommended_amount": 900000,
+      "recommended_tenure_months": 60,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-189",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000189"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000190": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000926",
+      "customer_type": "individual",
+      "full_name": "Sneha Kapoor",
+      "date_of_birth": "1994-01-12",
+      "pan": "BCDEF2345G",
+      "aadhaar": "789123456789",
+      "email": "sneha.kapoor@example.com",
+      "phone": "+91-9000000926",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 300000,
+      "currency": "INR",
+      "tenure_months": 24,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-190",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_190.pdf",
+        "storage_url": "C:/POC/data/190/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Sneha Kapoor",
+      "pan": "BCDEF2345G",
+      "monthly_net_salary": 68000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 68000,
+      "monthly_existing_emi": 8000,
+      "estimated_new_loan_emi": 14200,
+      "monthly_total_obligations": 22200,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.55,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 73000,
+      "average_monthly_debits": 63000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-190",
+      "consent_reference": "CONSENT-DEMO-190",
+      "credit_score": 721,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 30,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "failed",
+        "actual_value": 0.55,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 721,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [
+      "PL_MAX_FOIR"
+    ],
+    "risk_features": {
+      "credit_score": 721,
+      "foir": 0.55,
+      "monthly_net_income": 68000,
+      "existing_monthly_obligations": 8000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 58.0,
+    "risk_level": "medium",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 721
+      },
+      {
+        "factor": "foir",
+        "direction": "negative",
+        "observed_value": 0.55
+      }
+    ],
+    "fraud_signals": [
+      "IDENTITY_MISMATCH",
+      "UNUSUAL_TRANSACTION"
+    ],
+    "fraud_score": 0.67,
+    "fraud_status": "high",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_manual_review",
+      "recommended_amount": 300000,
+      "recommended_tenure_months": 24,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-190",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000190"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000191": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000927",
+      "customer_type": "individual",
+      "full_name": "Vikram Joshi",
+      "date_of_birth": "1983-09-25",
+      "pan": "WRONG5678L",
+      "aadhaar": "891234567890",
+      "email": "vikram.joshi@example.com",
+      "phone": "+91-9000000927",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 750000,
+      "currency": "INR",
+      "tenure_months": 48,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-191",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_191.pdf",
+        "storage_url": "C:/POC/data/191/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Vikram Joshi",
+      "pan": "WRONG5678L",
+      "monthly_net_salary": 115000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 115000,
+      "monthly_existing_emi": 26000,
+      "estimated_new_loan_emi": 19800,
+      "monthly_total_obligations": 45800,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.3983,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 120000,
+      "average_monthly_debits": 110000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-191",
+      "consent_reference": "CONSENT-DEMO-191",
+      "credit_score": 704,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 31,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.3983,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 704,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [],
+    "risk_features": {
+      "credit_score": 704,
+      "foir": 0.3983,
+      "monthly_net_income": 115000,
+      "existing_monthly_obligations": 26000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 58.0,
+    "risk_level": "medium",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 704
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.3983
+      }
+    ],
+    "fraud_signals": [
+      "PAN_MISMATCH"
+    ],
+    "fraud_score": 0.32,
+    "fraud_status": "medium",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_human_review",
+      "recommended_amount": 750000,
+      "recommended_tenure_months": 48,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-191",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000191"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000192": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000928",
+      "customer_type": "individual",
+      "full_name": "Ananya Iyer",
+      "date_of_birth": "1996-05-08",
+      "pan": "DEFGH4567J",
+      "aadhaar": "999999999999",
+      "email": "ananya.iyer@example.com",
+      "phone": "+91-9000000928",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 550000,
+      "currency": "INR",
+      "tenure_months": 36,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-192",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_192.pdf",
+        "storage_url": "C:/POC/data/192/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Ananya Iyer",
+      "pan": "DEFGH4567J",
+      "monthly_net_salary": 130000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 130000,
+      "monthly_existing_emi": 10000,
+      "estimated_new_loan_emi": 17800,
+      "monthly_total_obligations": 27800,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.2138,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 135000,
+      "average_monthly_debits": 125000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-192",
+      "consent_reference": "CONSENT-DEMO-192",
+      "credit_score": 806,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 32,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.2138,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 806,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [],
+    "risk_features": {
+      "credit_score": 806,
+      "foir": 0.2138,
+      "monthly_net_income": 130000,
+      "existing_monthly_obligations": 10000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 58.0,
+    "risk_level": "medium",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 806
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.2138
+      }
+    ],
+    "fraud_signals": [
+      "AADHAAR_MISMATCH"
+    ],
+    "fraud_score": 0.32,
+    "fraud_status": "medium",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_human_review",
+      "recommended_amount": 550000,
+      "recommended_tenure_months": 36,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-192",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000192"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000193": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000929",
+      "customer_type": "individual",
+      "full_name": "Karan Malhotra",
+      "date_of_birth": "1989-12-19",
+      "pan": "EFGHI5678L",
+      "aadhaar": "123456789012",
+      "email": "karan.malhotra@example.com",
+      "phone": "+91-9000000929",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 600000,
+      "currency": "INR",
+      "tenure_months": 48,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-193",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_193.pdf",
+        "storage_url": "C:/POC/data/193/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Karan Malhotra",
+      "pan": "EFGHI5678L",
+      "monthly_net_salary": 100000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 100000,
+      "monthly_existing_emi": 18000,
+      "estimated_new_loan_emi": 15500,
+      "monthly_total_obligations": 33500,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.55,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 105000,
+      "average_monthly_debits": 95000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 3,
+      "unusual_transactions": [
+        "large_cash_deposit"
+      ],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-193",
+      "consent_reference": "CONSENT-DEMO-193",
+      "credit_score": 751,
+      "active_accounts": 3,
+      "delinquency_count_24m": 2,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 33,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "failed",
+        "actual_value": 0.55,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 751,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [
+      "PL_MAX_FOIR"
+    ],
+    "risk_features": {
+      "credit_score": 751,
+      "foir": 0.55,
+      "monthly_net_income": 100000,
+      "existing_monthly_obligations": 18000,
+      "returned_payment_count_6m": 3,
+      "delinquency_count_24m": 2
+    },
+    "risk_score": 58.0,
+    "risk_level": "medium",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 751
+      },
+      {
+        "factor": "foir",
+        "direction": "negative",
+        "observed_value": 0.55
+      }
+    ],
+    "fraud_signals": [
+      "IDENTITY_MISMATCH",
+      "UNUSUAL_TRANSACTION"
+    ],
+    "fraud_score": 0.67,
+    "fraud_status": "high",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_manual_review",
+      "recommended_amount": 600000,
+      "recommended_tenure_months": 48,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-193",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000193"
+        }
+      }
+    ],
+    "final_report": null
+  },
+  "APP-2026-000194": {
+    "workflow_status": "submitted",
+    "current_agent": "customer_agent",
+    "completed_agents": [],
+    "customer": {
+      "customer_id": "CUST-000930",
+      "customer_type": "individual",
+      "full_name": "Pooja Nair",
+      "date_of_birth": "1991-03-27",
+      "pan": "GHIJK6789M",
+      "aadhaar": "213456789012",
+      "email": "pooja.nair@example.com",
+      "phone": "+91-9000000930",
+      "address": {
+        "line1": "Demo Residency",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postal_code": "411001",
+        "country": "India"
+      }
+    },
+    "customer_verification": null,
+    "loan_details": {
+      "loan_type": "personal_loan",
+      "requested_amount": 450000,
+      "currency": "INR",
+      "tenure_months": 36,
+      "purpose": "Home renovation",
+      "employment_type": "salaried",
+      "application_date": "2026-09-28"
+    },
+    "documents": [
+      {
+        "document_id": "DOC-194",
+        "document_type": "salary_slip",
+        "file_name": "salary_slip_194.pdf",
+        "storage_url": "C:/POC/data/194/salary_slip.pdf",
+        "status": "received",
+        "page_count": 2
+      }
+    ],
+    "required_documents": [
+      "salary_slip"
+    ],
+    "missing_documents": [],
+    "document_analysis": {
+      "status": "pending",
+      "documents_received": 1,
+      "documents_required": 1,
+      "issues": []
+    },
+    "extracted_data": {
+      "full_name": "Pooja Nair",
+      "pan": "GHIJK6789M",
+      "monthly_net_salary": 88000,
+      "employer_name": "Demo Technologies Pvt Ltd",
+      "salary_month": "2026-08",
+      "bank_statement_period": "2026-08-01 to 2026-08-31"
+    },
+    "extraction_confidence": {
+      "full_name": 0.98,
+      "pan": 0.98,
+      "monthly_net_salary": 0.96,
+      "employer_name": 0.94,
+      "bank_statement_period": 0.99
+    },
+    "financial_data": {
+      "monthly_net_income": 88000,
+      "monthly_existing_emi": 14000,
+      "estimated_new_loan_emi": 14500,
+      "monthly_total_obligations": 28500,
+      "currency": "INR",
+      "reporting_period": "2026-08"
+    },
+    "financial_metrics": {
+      "foir": 0.3239,
+      "average_monthly_bank_balance": 65000,
+      "average_monthly_credits": 93000,
+      "average_monthly_debits": 83000,
+      "income_stability": "stable"
+    },
+    "bank_analysis": {
+      "provider": "demo_bank_connector",
+      "account_verified": true,
+      "statement_period": {
+        "from": "2026-08-01",
+        "to": "2026-08-31"
+      },
+      "salary_credits_detected": true,
+      "returned_payment_count_6m": 0,
+      "unusual_transactions": [],
+      "analysis_status": "completed"
+    },
+    "credit_report": {
+      "provider": "demo_credit_bureau",
+      "report_reference": "BUREAU-DEMO-194",
+      "consent_reference": "CONSENT-DEMO-194",
+      "credit_score": 733,
+      "active_accounts": 3,
+      "delinquency_count_24m": 0,
+      "total_outstanding_debt": 350000,
+      "currency": "INR",
+      "fetched_at": "2026-09-28T10:00:00+05:30"
+    },
+    "credit_analysis": {
+      "status": "completed",
+      "score_band": "good",
+      "payment_history_summary": "Simulated credit history available.",
+      "observations": [
+        "Three active credit accounts",
+        "Reported outstanding debt: INR 350000"
+      ]
+    },
+    "applicable_policies": [
+      {
+        "policy_id": "PL-DEMO-V3",
+        "policy_name": "Personal Loan Demo Policy",
+        "version": "3.0",
+        "source": "demo_policy_library"
+      }
+    ],
+    "policy_results": [
+      {
+        "rule_id": "PL_MIN_AGE",
+        "rule_name": "Minimum applicant age",
+        "status": "passed",
+        "actual_value": 34,
+        "threshold": "21 to 60"
+      },
+      {
+        "rule_id": "PL_MAX_FOIR",
+        "rule_name": "Maximum FOIR",
+        "status": "passed",
+        "actual_value": 0.3239,
+        "threshold": 0.5
+      },
+      {
+        "rule_id": "PL_MIN_CREDIT_SCORE",
+        "rule_name": "Minimum credit score",
+        "status": "passed",
+        "actual_value": 733,
+        "threshold": 700
+      }
+    ],
+    "policy_exceptions": [],
+    "risk_features": {
+      "credit_score": 733,
+      "foir": 0.3239,
+      "monthly_net_income": 88000,
+      "existing_monthly_obligations": 14000,
+      "returned_payment_count_6m": 0,
+      "delinquency_count_24m": 0
+    },
+    "risk_score": 24.0,
+    "risk_level": "low",
+    "risk_factors": [
+      {
+        "factor": "credit_score",
+        "direction": "positive",
+        "observed_value": 733
+      },
+      {
+        "factor": "foir",
+        "direction": "positive",
+        "observed_value": 0.3239
+      }
+    ],
+    "fraud_signals": [],
+    "fraud_score": 0.05,
+    "fraud_status": "low",
+    "underwriting_analysis": {
+      "summary": "Simulated application prepared for workflow testing.",
+      "key_findings": [
+        "Customer verification to be performed by customer agent.",
+        "Policy checks evaluated from simulated data."
+      ],
+      "conditions": [
+        "Validate source documents and external data before any real-world decision."
+      ]
+    },
+    "recommendation": {
+      "decision": "refer_for_human_review",
+      "recommended_amount": 450000,
+      "recommended_tenure_months": 36,
+      "interest_rate": null,
+      "rationale": [
+        "Demo policy results recorded for workflow testing.",
+        "Final disposition requires authorized human review."
+      ]
+    },
+    "human_review_required": true,
+    "human_review_reason": [
+      "Final lending decision requires authorized human review.",
+      "All external and source data must be validated."
+    ],
+    "human_decision": null,
+    "human_comments": null,
+    "evidence": [],
+    "citations": [],
+    "errors": [],
+    "warnings": [
+      "All customer, bank, credit, policy, risk, and fraud outputs are fictional demo data."
+    ],
+    "audit_events": [
+      {
+        "event_id": "AUD-194",
+        "timestamp": "2026-09-28T09:30:00+05:30",
+        "actor": "workflow_orchestrator",
+        "event_type": "workflow_started",
+        "details": {
+          "application_id": "APP-2026-000194"
+        }
+      }
+    ],
+    "final_report": null
+  }
+}

@@ -1,0 +1,10 @@
+PyMuPDF
+faiss-cpu
+openai 
+python-dotenv 
+numpy
+fastapi
+"fastapi[standard]"
+
+
+python -m uvicorn app.main:app --reload

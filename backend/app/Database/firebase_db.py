@@ -1,0 +1,49 @@
+import firebase_admin
+from firebase_admin import credentials, firestore
+import json
+
+with open("app/Database/firebase-service-account.json", "r", encoding="utf-8") as file:
+    db_cred = json.load(file)
+cred = credentials.Certificate(db_cred)
+
+
+firebase_admin.initialize_app(cred)
+
+db = firestore.client()
+
+# db = firestore.client(database_id="loan-db")
+
+def save_application(application_id, application_data):
+    db.collection("applications") \
+      .document(application_id) \
+      .set(application_data)
+
+    return("Application saved:", application_id)
+
+
+# application = {
+#     "workflow_status": "submitted",
+#     "current_agent": "customer_agent",
+
+#     "customer": {
+#         "customer_id": "CUST-000921",
+#         "full_name": "Rahul Sharma",
+#         "email": "rahul.sharma@example.com"
+#     },
+
+#     "loan_details": {
+#         "loan_type": "personal_loan",
+#         "requested_amount": 750000,
+#         "tenure_months": 48
+#     },
+
+#     "risk_score": 24.0,
+#     "risk_level": "low"
+# }
+
+
+# save_application(
+#     "APP-2026-000001",
+#     application
+# )
+

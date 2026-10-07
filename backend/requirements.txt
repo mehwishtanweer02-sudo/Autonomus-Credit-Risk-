@@ -1,0 +1,17 @@
+fastapi==0.141.1
+langchain==1.4.3
+langchain_core==1.6.5
+langchain_google_genai==4.4.0
+langchain_openrouter==0.2.9
+langgraph==1.2.12
+numpy==2.5.3
+openai==3.20.0
+pydantic==2.13.5
+pymupdf==1.28.2
+python-dotenv==1.2.3
+Requests==2.34.2
+PyMuPDF
+faiss-cpu
+
+
+
