@@ -13,6 +13,7 @@ db = firestore.client()
 
 # db = firestore.client(database_id="loan-db")
 
+#Saving/Storeing Application in the database
 def save_application(application_id, application_data):
     db.collection("applications") \
       .document(application_id) \
@@ -47,3 +48,18 @@ def save_application(application_id, application_data):
 #     application
 # )
 
+#Get all the applications
+def get_all_applications():
+    applications = []
+
+    docs = db.collection("applications").stream()
+
+    for doc in docs:
+        application = doc.to_dict()
+
+        # Add Firestore document ID
+        application["application_id"] = doc.id
+
+        applications.append(application)
+
+    return applications
