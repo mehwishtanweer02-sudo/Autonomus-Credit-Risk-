@@ -63,3 +63,20 @@ def get_all_applications():
         applications.append(application)
 
     return applications
+
+
+#Get application_data from application_id
+def get_application_by_id(application_id: str):
+    doc_ref = db.collection("applications").document(application_id)
+    doc = doc_ref.get()
+
+    if not doc.exists:
+        return None
+
+    application = doc.to_dict()
+    application["application_id"] = doc.id
+
+    return application
+
+
+#print(get_application_by_id("APP-2026-000001"))
